@@ -17,40 +17,21 @@
 
 #include <algorithm>
 #include <atomic>
-#include <errno.h>
 #include <pthread.h>
-#include <string.h>
 #include <sys/mman.h>
-#include <unistd.h>
 
 #ifdef XP_DARWIN
 #  include <mach/vm_statistics.h>
-#  include <malloc/malloc.h>
 #endif
 
-#include "mozilla/Assertions.h"
-#include "mozilla/Attributes.h"
-#include "mozilla/Likely.h"
-#include "mozmemory_wrap.h"
-#include "mozjemalloc_types.h"
-#ifdef MOZJEMALLOC_PROFILING_CALLBACKS
-#  include "mozjemalloc_profiling.h"
-#endif
+#include "AltCommon.h"
 
 #define RPMALLOC_FIRST_CLASS_HEAPS 1
 #include "rpmalloc.h"
 
 extern "C" size_t rpmalloc_good_size(size_t aSize);
 
-#define MALLOC_DECL(name, return_type, ...) \
-  MOZ_MEMORY_API return_type name##_impl(__VA_ARGS__);
-#define MALLOC_FUNCS MALLOC_FUNCS_MALLOC
-#include "malloc_decls.h"
-
-#define MALLOC_DECL(name, return_type, ...) \
-  MOZ_JEMALLOC_API return_type name(__VA_ARGS__);
-#define MALLOC_FUNCS (MALLOC_FUNCS_JEMALLOC | MALLOC_FUNCS_ARENA)
-#include "malloc_decls.h"
+using namespace mozilla::alt;
 
 namespace {
 
@@ -329,27 +310,6 @@ MOZ_ALWAYS_INLINE void EnsureInit() {
   }
 }
 
-#ifdef XP_DARWIN
-size_t ForeignSize(const void* aPtr) {
-  malloc_zone_t* zone = malloc_zone_from_ptr(aPtr);
-  return zone ? zone->size(zone, aPtr) : 0;
-}
-
-void ForeignFree(void* aPtr) {
-  malloc_zone_t* zone = malloc_zone_from_ptr(aPtr);
-  MOZ_RELEASE_ASSERT(zone);
-  malloc_zone_free(zone, aPtr);
-}
-#else
-size_t ForeignSize(const void*) { MOZ_CRASH("rpmalloc: foreign pointer"); }
-void ForeignFree(void*) { MOZ_CRASH("rpmalloc: foreign pointer"); }
-#endif
-
-size_t PageSize() {
-  static size_t sPageSize = size_t(sysconf(_SC_PAGESIZE));
-  return sPageSize;
-}
-
 }  // namespace
 
 MOZ_MEMORY_API void* malloc_impl(size_t aSize) {
@@ -378,13 +338,7 @@ MOZ_MEMORY_API void* realloc_impl(void* aPtr, size_t aSize) {
   if (!aPtr) {
     return rpmalloc(aSize);
   }
-  size_t oldSize = ForeignSize(aPtr);
-  void* p = rpmalloc(aSize);
-  if (p) {
-    memcpy(p, aPtr, oldSize < aSize ? oldSize : aSize);
-    ForeignFree(aPtr);
-  }
-  return p;
+  return ForeignRealloc(aPtr, aSize, rpmalloc);
 }
 
 MOZ_MEMORY_API void* memalign_impl(size_t aAlignment, size_t aSize) {
@@ -395,30 +349,7 @@ MOZ_MEMORY_API void* memalign_impl(size_t aAlignment, size_t aSize) {
   return rpaligned_alloc(aAlignment, aSize);
 }
 
-MOZ_MEMORY_API int posix_memalign_impl(void** aMemPtr, size_t aAlignment,
-                                       size_t aSize) {
-  if (aAlignment < sizeof(void*) || (aAlignment & (aAlignment - 1))) {
-    return EINVAL;
-  }
-  void* p = memalign_impl(aAlignment, aSize);
-  if (!p) {
-    return ENOMEM;
-  }
-  *aMemPtr = p;
-  return 0;
-}
-
-MOZ_MEMORY_API void* aligned_alloc_impl(size_t aAlignment, size_t aSize) {
-  if (aAlignment == 0 || (aAlignment & (aAlignment - 1)) ||
-      aSize % aAlignment) {
-    return nullptr;
-  }
-  return memalign_impl(aAlignment, aSize);
-}
-
-MOZ_MEMORY_API void* valloc_impl(size_t aSize) {
-  return memalign_impl(PageSize(), aSize);
-}
+ALT_DEFINE_MEMALIGN_VARIANTS()
 
 MOZ_MEMORY_API size_t malloc_usable_size_impl(usable_ptr_t aPtr) {
   if (MOZ_LIKELY(IsOwned(aPtr))) {
@@ -558,24 +489,14 @@ MOZ_JEMALLOC_API void jemalloc_thread_local_arena(bool) {}
 MOZ_JEMALLOC_API void jemalloc_ptr_info(const void* aPtr,
                                         jemalloc_ptr_info_t* aInfo) {
   if (IsOwned(aPtr)) {
-    aInfo->tag = TagLiveAlloc;
-    aInfo->addr = const_cast<void*>(aPtr);
-    aInfo->size = rpmalloc_usable_size(const_cast<void*>(aPtr));
+    SetPtrInfo(aInfo, TagLiveAlloc, const_cast<void*>(aPtr),
+               rpmalloc_usable_size(const_cast<void*>(aPtr)));
   } else {
-    aInfo->tag = TagUnknown;
-    aInfo->addr = nullptr;
-    aInfo->size = 0;
+    SetPtrInfo(aInfo, TagUnknown, nullptr, 0);
   }
-#ifdef MOZ_DEBUG
-  aInfo->arenaId = 0;
-#endif
 }
 
-#ifdef MOZJEMALLOC_PROFILING_CALLBACKS
-namespace mozilla {
-void jemalloc_set_profiler_callbacks(RefPtr<MallocProfilerCallbacks>&&) {}
-}  // namespace mozilla
-#endif
+ALT_DEFINE_PROFILER_CALLBACKS_STUB()
 
 extern "C" void _malloc_prefork(void) { pthread_mutex_lock(&gMapLock); }
 
