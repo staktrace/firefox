@@ -11,8 +11,7 @@ arm64:
 
     /path/to/jemalloc/configure --with-jemalloc-prefix=je_ --without-export \
         --disable-zone-allocator --disable-cxx --with-private-namespace=moz_je_ \
-        --disable-doc --enable-opt-safety-checks --enable-uaf-detection \
-        --with-malloc-conf=san_guard_small:1,san_guard_large:1,lg_san_uaf_align:14
+        --disable-doc
     make build_lib_static
 
 then copying `include/jemalloc/*.h` and, from `include/jemalloc/internal/`,
@@ -20,8 +19,3 @@ then copying `include/jemalloc/*.h` and, from `include/jemalloc/internal/`,
 `private_namespace.gen.h`, `public_namespace.h` and `public_unnamespace.h`.
 These encode the target (page size, os_unfair_lock, no TLS), so they are only
 valid for macOS arm64.
-
-The last three options match mozjemalloc's security defaults as closely as
-jemalloc allows: its low-overhead release-mode safety checks,
-a guard page around every slab and large extent, and
-sampled junk-filling of freed regions whose address is 16 KiB aligned.
