@@ -174,6 +174,25 @@ void RemoveMapping(char* aBase) {
   gMappingCount--;
 }
 
+// Maps fresh zero pages over a range of the owned region. Each piece of the
+// region gets its own VM object this way: map entries sharing one object look
+// aliased to VM_REGION_TOP_INFO, and the memory reporter then rescans them
+// page by page with VM_REGION_EXTENDED_INFO, which is very slow over the
+// reserved tail of the region.
+void FreshMap(char* aBase, size_t aLen, int aProt) {
+  void* r =
+      mmap(aBase, aLen, aProt, MAP_PRIVATE | MAP_ANON | MAP_FIXED, kMapFd, 0);
+  MOZ_RELEASE_ASSERT(r == aBase);
+}
+
+// Caller holds gMapLock.
+void AddFreshFreeRun(char* aBase, size_t aLen) {
+  if (aLen) {
+    FreshMap(aBase, aLen, PROT_READ | PROT_WRITE);
+    AddFreeRun(aBase, aLen);
+  }
+}
+
 // Caller holds gMapLock.
 char* TakeRange(size_t aSize, size_t aAlignment) {
   for (size_t i = 0; i < gFreeRunCount; i++) {
@@ -183,8 +202,8 @@ char* TakeRange(size_t aSize, size_t aAlignment) {
     char* end = run.mBase + run.mLen;
     if (aligned <= end && aSize <= size_t(end - aligned)) {
       gFreeRuns[i] = gFreeRuns[--gFreeRunCount];
-      AddFreeRun(run.mBase, aligned - run.mBase);
-      AddFreeRun(aligned + aSize, end - (aligned + aSize));
+      AddFreshFreeRun(run.mBase, aligned - run.mBase);
+      AddFreshFreeRun(aligned + aSize, end - (aligned + aSize));
       return aligned;
     }
   }
@@ -195,14 +214,16 @@ char* TakeRange(size_t aSize, size_t aAlignment) {
   }
   char* gapStart = gBump;
   gBump = aligned + aSize;
-  AddFreeRun(gapStart, aligned - gapStart);
+  AddFreshFreeRun(gapStart, aligned - gapStart);
   return aligned;
 }
 
+// Every mapping is followed by an inaccessible guard page, like the guard page
+// mozjemalloc keeps at the end of each chunk and after huge allocations.
 void* OsMap(size_t aSize, size_t aAlignment, size_t* aOffset,
             size_t* aMappedSize) {
   pthread_mutex_lock(&gMapLock);
-  char* p = TakeRange(aSize, aAlignment ? aAlignment : 1);
+  char* p = TakeRange(aSize + PageSize(), aAlignment ? aAlignment : 1);
   if (p) {
     AddMapping(p, aSize);
   }
@@ -210,6 +231,8 @@ void* OsMap(size_t aSize, size_t aAlignment, size_t* aOffset,
   if (!p) {
     return nullptr;
   }
+  FreshMap(p, aSize, PROT_READ | PROT_WRITE);
+  FreshMap(p + aSize, PageSize(), PROT_NONE);
   *aOffset = 0;
   *aMappedSize = aSize;
   gMapped.fetch_add(aSize, std::memory_order_relaxed);
@@ -218,15 +241,13 @@ void* OsMap(size_t aSize, size_t aAlignment, size_t* aOffset,
 
 void OsUnmap(void* aAddress, size_t aOffset, size_t aMappedSize) {
   char* base = static_cast<char*>(aAddress) - aOffset;
-  // Replace the pages with fresh zero pages, releasing them, but keep the
-  // range reserved so it stays inside the owned region.
-  void* r = mmap(base, aMappedSize, PROT_READ | PROT_WRITE,
-                 MAP_PRIVATE | MAP_ANON | MAP_FIXED, kMapFd, 0);
-  MOZ_RELEASE_ASSERT(r == base);
+  // Replace the pages, including the guard page, with fresh zero pages,
+  // releasing them, but keep the range reserved inside the owned region.
+  FreshMap(base, aMappedSize + PageSize(), PROT_READ | PROT_WRITE);
   gMapped.fetch_sub(aMappedSize, std::memory_order_relaxed);
   pthread_mutex_lock(&gMapLock);
   RemoveMapping(base);
-  AddFreeRun(base, aMappedSize);
+  AddFreeRun(base, aMappedSize + PageSize());
   pthread_mutex_unlock(&gMapLock);
 }
 
@@ -324,6 +345,7 @@ MOZ_MEMORY_API void* calloc_impl(size_t aNum, size_t aSize) {
 
 MOZ_MEMORY_API void free_impl(void* aPtr) {
   if (MOZ_LIKELY(IsOwned(aPtr))) {
+    PoisonFreedKeepingLinks(aPtr, rpmalloc_usable_size(aPtr));
     rpfree(aPtr);
   } else if (aPtr) {
     ForeignFree(aPtr);
@@ -333,7 +355,8 @@ MOZ_MEMORY_API void free_impl(void* aPtr) {
 MOZ_MEMORY_API void* realloc_impl(void* aPtr, size_t aSize) {
   EnsureInit();
   if (MOZ_LIKELY(IsOwned(aPtr))) {
-    return rprealloc(aPtr, aSize);
+    return PoisoningRealloc(aPtr, aSize, rpmalloc_usable_size, rpmalloc, rpfree,
+                            rprealloc);
   }
   if (!aPtr) {
     return rpmalloc(aSize);
@@ -405,7 +428,13 @@ MOZ_JEMALLOC_API void* moz_arena_realloc(arena_id_t aId, void* aPtr,
     return rpmalloc_heap_alloc(heap, aSize);
   }
   if (heap && IsOwned(aPtr)) {
-    return rpmalloc_heap_realloc(heap, aPtr, aSize, 0);
+    return PoisoningRealloc(
+        aPtr, aSize, rpmalloc_usable_size,
+        [heap](size_t aN) { return rpmalloc_heap_alloc(heap, aN); },
+        [heap](void* aP) { rpmalloc_heap_free(heap, aP); },
+        [heap](void* aP, size_t aN) {
+          return rpmalloc_heap_realloc(heap, aP, aN, 0);
+        });
   }
   return realloc_impl(aPtr, aSize);
 }
@@ -413,6 +442,7 @@ MOZ_JEMALLOC_API void* moz_arena_realloc(arena_id_t aId, void* aPtr,
 MOZ_JEMALLOC_API void moz_arena_free(arena_id_t aId, void* aPtr) {
   rpmalloc_heap_t* heap = HeapForArena(aId);
   if (heap && IsOwned(aPtr)) {
+    PoisonFreedKeepingLinks(aPtr, rpmalloc_usable_size(aPtr));
     rpmalloc_heap_free(heap, aPtr);
     return;
   }
