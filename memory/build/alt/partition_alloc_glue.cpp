@@ -44,11 +44,11 @@ constexpr auto kAllocFlags = pa::AllocFlags::kReturnNull;
 constexpr auto kZeroAllocFlags =
     pa::AllocFlags::kReturnNull | pa::AllocFlags::kZeroFill;
 
-// Delays reuse of freed slots, standing in for mozjemalloc's PHC as the UAF
-// mitigation. Zapping is left to the glue so freed memory reads 0xe5.
+// Delays reuse of freed slots as the UAF mitigation. Zapping is left to the
+// glue so freed memory reads 0xe5.
 pa::internal::SchedulerLoopQuarantineConfig QuarantineConfig() {
   pa::internal::SchedulerLoopQuarantineConfig config;
-  config.branch_capacity_in_bytes = 512 * 1024;
+  config.branch_capacity_in_bytes = 4 * 1024 * 1024;
   config.enable_quarantine = true;
   config.zap_max = 0;
   return config;

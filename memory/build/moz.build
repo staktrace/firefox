@@ -73,11 +73,7 @@ elif CONFIG["MOZ_ALT_ALLOCATOR"] == "mimalloc":
         "-DMI_PROFILE=1",
         "-DMI_SECURE=5",
         "-DMI_GUARDED=1",
-        "-DMI_DEFAULT_GUARDED_SAMPLE_RATE=1048576",
-        # MI_SECURE>=4 turns on padding canaries, whose double-free check
-        # reports blocks in IPC buffers at startup that mimalloc's free-list
-        # walk (used without padding) does not confirm.
-        "-DMI_PADDING=0",
+        "-DMI_DEFAULT_GUARDED_SAMPLE_RATE=65536",
         "-Wno-unused-function",
         "-Wno-unused-parameter",
         "-Wno-sign-compare",

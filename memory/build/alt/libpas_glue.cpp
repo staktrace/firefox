@@ -67,10 +67,10 @@ void pas_system_heap_free(void*) { MOZ_CRASH("no system heap"); }
 }
 
 // WebKit turns PGM on in a small random fraction of processes; enable it
-// everywhere as the counterpart of mozjemalloc's PHC. The rate counts
-// allocation slow-path calls.
+// everywhere, for every allocation slow-path call. PGM's own memory budget
+// bounds how many allocations it guards at a time.
 __attribute__((constructor)) static void EnablePGM() {
-  pas_probabilistic_guard_malloc_initialize_pgm_as_enabled(1024);
+  pas_probabilistic_guard_malloc_initialize_pgm_as_enabled(1);
 }
 
 namespace {
