@@ -1,0 +1,602 @@
+ 0:00.00 INFO Using workspace for temporary data: "/Users/kartikayagupta/zspace/allocators/firefox"
+ 0:00.00 mozversion INFO application_buildid: 20261127054751
+ 0:00.00 mozversion INFO application_display_name: Nightly
+ 0:00.00 mozversion INFO application_id: {ec8030f7-c20a-464f-9b0e-13a3a9e97384}
+ 0:00.00 mozversion INFO application_name: Firefox
+ 0:00.00 mozversion INFO application_remotingname: firefox-default
+ 0:00.00 mozversion INFO application_vendor: Mozilla
+ 0:00.00 mozversion INFO application_version: 162.0a1
+ 0:00.00 mozversion INFO platform_buildid: 20261127054751
+ 0:00.00 mozversion INFO platform_version: 162.0a1
+ 0:00.00 INFO Application command: /Users/kartikayagupta/zspace/allocators/firefox/obj-system-malloc/dist/Nightly.app/Contents/MacOS/firefox -marionette -foreground -profile /var/folders/lb/k777x0y53v35djx_syly12280000gn/T/tmp77m0za04.mozrunner
+ 0:00.66 INFO Profile path is /var/folders/lb/k777x0y53v35djx_syly12280000gn/T/tmp77m0za04.mozrunner
+ 0:00.66 INFO Starting fixture servers
+ 0:01.53 INFO Fixture server listening on http://127.0.0.1:54739/
+ 0:01.53 INFO Fixture server listening on https://127.0.0.1:54740/
+ 0:01.53 mozversion INFO application_buildid: 20261127054751
+ 0:01.53 mozversion INFO application_display_name: Nightly
+ 0:01.53 mozversion INFO application_id: {ec8030f7-c20a-464f-9b0e-13a3a9e97384}
+ 0:01.53 mozversion INFO application_name: Firefox
+ 0:01.53 mozversion INFO application_remotingname: firefox-default
+ 0:01.53 mozversion INFO application_vendor: Mozilla
+ 0:01.53 mozversion INFO application_version: 162.0a1
+ 0:01.53 mozversion INFO platform_buildid: 20261127054751
+ 0:01.53 mozversion INFO platform_version: 162.0a1
+ 0:01.53 SUITE_START: marionette-test - running 1 tests
+ 0:01.53 TEST_START: testing/awsy/awsy/test_memory_usage.py TestMemoryUsage.test_open_tabs
+ 0:01.54 INFO areweslimyet run by 0 pages, 1 iterations, 15 perTabPause, 30 settleWaitTime
+ 0:01.54 INFO setting up
+ 0:01.54 mozproxy INFO mozproxy_dir used for mitmproxy downloads and exe files: /Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy
+ 0:01.54 mozproxy INFO Playback tool: mitmproxy
+ 0:01.54 mozproxy INFO Playback tool version: 5.1.1
+ 0:01.54 mozproxy INFO mitmproxy binary already exists. Skipping download
+ 0:01.54 mozproxy INFO downloading mitmproxy pageset
+ 0:01.89 mozproxy INFO Adding /Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-amazon.zip to recording list
+ 0:01.89 mozproxy INFO The recording dir already exists! Resetting the existing dir and data.
+ 0:01.90 mozproxy INFO Convert zip recording to new format
+ 0:01.90 mozproxy INFO Renaming mitm_netlocs_mitm5-linux-firefox-amazon.json to netlocs.json file
+ 0:01.90 mozproxy INFO Renaming mitm5-linux-firefox-amazon.json to metadata.json file
+ 0:01.90 mozproxy INFO Renaming mitm5-linux-firefox-amazon.mp to dump.mp file
+ 0:01.90 mozproxy INFO Renaming mitm5-linux-firefox-amazon.png to screenshot.png file
+ 0:01.90 mozproxy INFO Old file type! Not confirming content!
+ 0:01.90 mozproxy INFO Loaded recoording generated on 2020-07-13 14:13:29.205904
+ 0:01.90 mozproxy INFO Adding /Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-bing-search.zip to recording list
+ 0:01.90 mozproxy INFO The recording dir already exists! Resetting the existing dir and data.
+ 0:01.90 mozproxy INFO Convert zip recording to new format
+ 0:01.90 mozproxy INFO Renaming mitm5-linux-firefox-bing-search.mp to dump.mp file
+ 0:01.90 mozproxy INFO Renaming mitm5-linux-firefox-bing-search.json to metadata.json file
+ 0:01.90 mozproxy INFO Renaming mitm5-linux-firefox-bing-search.png to screenshot.png file
+ 0:01.90 mozproxy INFO Renaming mitm_netlocs_mitm5-linux-firefox-bing-search.json to netlocs.json file
+ 0:01.90 mozproxy INFO Old file type! Not confirming content!
+ 0:01.90 mozproxy INFO Loaded recoording generated on 2020-06-15 13:14:06.469700
+ 0:01.90 mozproxy INFO Adding /Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-buzzfeed.zip to recording list
+ 0:01.90 mozproxy INFO The recording dir already exists! Resetting the existing dir and data.
+ 0:01.90 mozproxy INFO Loaded recoording generated on 2021-03-24 13:21:13.527198
+ 0:01.90 mozproxy INFO Adding /Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-cnn.zip to recording list
+ 0:01.90 mozproxy INFO The recording dir already exists! Resetting the existing dir and data.
+ 0:01.91 mozproxy INFO Loaded recoording generated on 2021-03-24 12:39:20.511014
+ 0:01.91 mozproxy INFO Adding /Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-ebay.zip to recording list
+ 0:01.91 mozproxy INFO The recording dir already exists! Resetting the existing dir and data.
+ 0:01.91 mozproxy INFO Convert zip recording to new format
+ 0:01.91 mozproxy INFO Renaming mitm5-linux-firefox-ebay.png to screenshot.png file
+ 0:01.91 mozproxy INFO Renaming mitm5-linux-firefox-ebay.json to metadata.json file
+ 0:01.91 mozproxy INFO Renaming mitm_netlocs_mitm5-linux-firefox-ebay.json to netlocs.json file
+ 0:01.91 mozproxy INFO Renaming mitm5-linux-firefox-ebay.mp to dump.mp file
+ 0:01.91 mozproxy INFO Old file type! Not confirming content!
+ 0:01.91 mozproxy INFO Loaded recoording generated on 2020-06-16 14:11:03.693472
+ 0:01.91 mozproxy INFO Adding /Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-espn.zip to recording list
+ 0:01.91 mozproxy INFO The recording dir already exists! Resetting the existing dir and data.
+ 0:01.91 mozproxy INFO Loaded recoording generated on 2021-03-25 18:22:41.464511
+ 0:01.91 mozproxy INFO Adding /Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-expedia.zip to recording list
+ 0:01.91 mozproxy INFO The recording dir already exists! Resetting the existing dir and data.
+ 0:01.92 mozproxy INFO Loaded recoording generated on 2021-03-24 12:58:10.432236
+ 0:01.92 mozproxy INFO Adding /Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-facebook-redesign.zip to recording list
+ 0:01.92 mozproxy INFO The recording dir already exists! Resetting the existing dir and data.
+ 0:01.92 mozproxy INFO Convert zip recording to new format
+ 0:01.92 mozproxy INFO Renaming mitm_netlocs_mitm5-linux-firefox-facebook-redesign.json to netlocs.json file
+ 0:01.92 mozproxy INFO Renaming mitm5-linux-firefox-facebook-redesign.json to metadata.json file
+ 0:01.92 mozproxy INFO Renaming mitm5-linux-firefox-facebook-redesign.png to screenshot.png file
+ 0:01.92 mozproxy INFO Renaming mitm5-linux-firefox-facebook-redesign.mp to dump.mp file
+ 0:01.92 mozproxy INFO Old file type! Not confirming content!
+ 0:01.92 mozproxy INFO Loaded recoording generated on 2020-06-29 15:47:45.514173
+ 0:01.92 mozproxy INFO Adding /Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-fandom.zip to recording list
+ 0:01.92 mozproxy INFO The recording dir already exists! Resetting the existing dir and data.
+ 0:01.92 mozproxy INFO Convert zip recording to new format
+ 0:01.92 mozproxy INFO Renaming mitm_netlocs_mitm5-linux-firefox-fandom.json to netlocs.json file
+ 0:01.92 mozproxy INFO Renaming mitm5-linux-firefox-fandom.mp to dump.mp file
+ 0:01.92 mozproxy INFO Renaming mitm5-linux-firefox-fandom.json to metadata.json file
+ 0:01.92 mozproxy INFO Renaming mitm5-linux-firefox-fandom.png to screenshot.png file
+ 0:01.92 mozproxy INFO Old file type! Not confirming content!
+ 0:01.92 mozproxy INFO Loaded recoording generated on 2020-06-09 17:37:54.134158
+ 0:01.92 mozproxy INFO Adding /Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-google-docs.zip to recording list
+ 0:01.92 mozproxy INFO The recording dir already exists! Resetting the existing dir and data.
+ 0:01.99 mozproxy INFO Convert zip recording to new format
+ 0:01.99 mozproxy INFO Renaming mitm_netlocs_mitm5-linux-firefox-google-docs.json to netlocs.json file
+ 0:01.99 mozproxy INFO Renaming mitm5-linux-firefox-google-docs.mp to dump.mp file
+ 0:01.99 mozproxy INFO Renaming mitm5-linux-firefox-google-docs.json to metadata.json file
+ 0:01.99 mozproxy INFO Renaming mitm5-linux-firefox-google-docs.png to screenshot.png file
+ 0:01.99 mozproxy INFO Old file type! Not confirming content!
+ 0:01.99 mozproxy INFO Loaded recoording generated on 2020-06-24 13:20:04.978766
+ 0:01.99 mozproxy INFO Adding /Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-google-mail.zip to recording list
+ 0:01.99 mozproxy INFO The recording dir already exists! Resetting the existing dir and data.
+ 0:02.00 mozproxy INFO Convert zip recording to new format
+ 0:02.00 mozproxy INFO Renaming mitm5-linux-firefox-google-mail.json to metadata.json file
+ 0:02.00 mozproxy INFO Renaming mitm5-linux-firefox-google-mail.png to screenshot.png file
+ 0:02.00 mozproxy INFO Renaming mitm5-linux-firefox-google-mail.mp to dump.mp file
+ 0:02.00 mozproxy INFO Renaming mitm_netlocs_mitm5-linux-firefox-google-mail.json to netlocs.json file
+ 0:02.00 mozproxy INFO Old file type! Not confirming content!
+ 0:02.00 mozproxy INFO Loaded recoording generated on 2020-07-01 11:17:15.481552
+ 0:02.00 mozproxy INFO Adding /Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-google-search.zip to recording list
+ 0:02.00 mozproxy INFO The recording dir already exists! Resetting the existing dir and data.
+ 0:02.00 mozproxy INFO Convert zip recording to new format
+ 0:02.00 mozproxy INFO Renaming mitm_netlocs_mitm5-linux-firefox-google-search.json to netlocs.json file
+ 0:02.00 mozproxy INFO Renaming mitm5-linux-firefox-google-search.png to screenshot.png file
+ 0:02.00 mozproxy INFO Renaming mitm5-linux-firefox-google-search.mp to dump.mp file
+ 0:02.00 mozproxy INFO Renaming mitm5-linux-firefox-google-search.json to metadata.json file
+ 0:02.00 mozproxy INFO Old file type! Not confirming content!
+ 0:02.00 mozproxy INFO Loaded recoording generated on 2020-06-26 12:08:23.505533
+ 0:02.00 mozproxy INFO Adding /Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-google-slides.zip to recording list
+ 0:02.00 mozproxy INFO The recording dir already exists! Resetting the existing dir and data.
+ 0:02.02 mozproxy INFO Convert zip recording to new format
+ 0:02.02 mozproxy INFO Renaming mitm5-linux-firefox-google-slides.png to screenshot.png file
+ 0:02.02 mozproxy INFO Renaming mitm_netlocs_mitm5-linux-firefox-google-slides.json to netlocs.json file
+ 0:02.02 mozproxy INFO Renaming mitm5-linux-firefox-google-slides.mp to dump.mp file
+ 0:02.02 mozproxy INFO Renaming mitm5-linux-firefox-google-slides.json to metadata.json file
+ 0:02.02 mozproxy INFO Old file type! Not confirming content!
+ 0:02.02 mozproxy INFO Loaded recoording generated on 2020-08-12 12:40:09.109758
+ 0:02.02 mozproxy INFO Adding /Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-imdb.zip to recording list
+ 0:02.02 mozproxy INFO The recording dir already exists! Resetting the existing dir and data.
+ 0:02.02 mozproxy INFO Convert zip recording to new format
+ 0:02.02 mozproxy INFO Renaming mitm5-linux-firefox-imdb.mp to dump.mp file
+ 0:02.02 mozproxy INFO Renaming mitm_netlocs_mitm5-linux-firefox-imdb.json to netlocs.json file
+ 0:02.02 mozproxy INFO Renaming mitm5-linux-firefox-imdb.json to metadata.json file
+ 0:02.02 mozproxy INFO Renaming mitm5-linux-firefox-imdb.png to screenshot.png file
+ 0:02.02 mozproxy INFO Old file type! Not confirming content!
+ 0:02.02 mozproxy INFO Loaded recoording generated on 2020-06-16 14:15:57.425029
+ 0:02.02 mozproxy INFO Adding /Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-imgur.zip to recording list
+ 0:02.02 mozproxy INFO The recording dir already exists! Resetting the existing dir and data.
+ 0:02.04 mozproxy INFO Convert zip recording to new format
+ 0:02.04 mozproxy INFO Renaming mitm_netlocs_mitm5-linux-firefox-imgur.json to netlocs.json file
+ 0:02.04 mozproxy INFO Renaming mitm5-linux-firefox-imgur.png to screenshot.png file
+ 0:02.04 mozproxy INFO Renaming mitm5-linux-firefox-imgur.mp to dump.mp file
+ 0:02.04 mozproxy INFO Renaming mitm5-linux-firefox-imgur.json to metadata.json file
+ 0:02.04 mozproxy INFO Old file type! Not confirming content!
+ 0:02.04 mozproxy INFO Loaded recoording generated on 2020-06-09 17:39:42.374926
+ 0:02.04 mozproxy INFO Adding /Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-instagram.zip to recording list
+ 0:02.04 mozproxy INFO The recording dir already exists! Resetting the existing dir and data.
+ 0:02.04 mozproxy INFO Convert zip recording to new format
+ 0:02.04 mozproxy INFO Renaming mitm_netlocs_mitm5-linux-firefox-instagram.json to netlocs.json file
+ 0:02.04 mozproxy INFO Renaming mitm5-linux-firefox-instagram.mp to dump.mp file
+ 0:02.04 mozproxy INFO Renaming mitm5-linux-firefox-instagram.png to screenshot.png file
+ 0:02.04 mozproxy INFO Renaming mitm5-linux-firefox-instagram.json to metadata.json file
+ 0:02.04 mozproxy INFO Old file type! Not confirming content!
+ 0:02.04 mozproxy INFO Loaded recoording generated on 2020-06-16 15:25:10.468384
+ 0:02.04 mozproxy INFO Adding /Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-linkedin.zip to recording list
+ 0:02.04 mozproxy INFO The recording dir already exists! Resetting the existing dir and data.
+ 0:02.04 mozproxy INFO Convert zip recording to new format
+ 0:02.04 mozproxy INFO Renaming mitm_netlocs_mitm5-linux-firefox-linkedin.json to netlocs.json file
+ 0:02.04 mozproxy INFO Renaming mitm5-linux-firefox-linkedin.mp to dump.mp file
+ 0:02.04 mozproxy INFO Renaming mitm5-linux-firefox-linkedin.json to metadata.json file
+ 0:02.04 mozproxy INFO Renaming mitm5-linux-firefox-linkedin.png to screenshot.png file
+ 0:02.04 mozproxy INFO Old file type! Not confirming content!
+ 0:02.04 mozproxy INFO Loaded recoording generated on 2020-06-16 16:16:57.278045
+ 0:02.04 mozproxy INFO Adding /Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-live-office.zip to recording list
+ 0:02.04 mozproxy INFO The recording dir already exists! Resetting the existing dir and data.
+ 0:02.05 mozproxy INFO Convert zip recording to new format
+ 0:02.05 mozproxy INFO Renaming mitm_netlocs_mitm5-linux-firefox-live-office.json to netlocs.json file
+ 0:02.05 mozproxy INFO Renaming mitm5-linux-firefox-live-office.mp to dump.mp file
+ 0:02.05 mozproxy INFO Renaming mitm5-linux-firefox-live-office.png to screenshot.png file
+ 0:02.05 mozproxy INFO Renaming mitm5-linux-firefox-live-office.json to metadata.json file
+ 0:02.05 mozproxy INFO Old file type! Not confirming content!
+ 0:02.05 mozproxy INFO Loaded recoording generated on 2020-08-06 11:25:12.689169
+ 0:02.05 mozproxy INFO Adding /Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-live.zip to recording list
+ 0:02.05 mozproxy INFO The recording dir already exists! Resetting the existing dir and data.
+ 0:02.07 mozproxy INFO Convert zip recording to new format
+ 0:02.07 mozproxy INFO Renaming mitm_netlocs_mitm5-linux-firefox-live.json to netlocs.json file
+ 0:02.07 mozproxy INFO Renaming mitm5-linux-firefox-live.mp to dump.mp file
+ 0:02.07 mozproxy INFO Renaming mitm5-linux-firefox-live.png to screenshot.png file
+ 0:02.07 mozproxy INFO Renaming mitm5-linux-firefox-live.json to metadata.json file
+ 0:02.07 mozproxy INFO Old file type! Not confirming content!
+ 0:02.07 mozproxy INFO Loaded recoording generated on 2020-08-27 12:03:27.677314
+ 0:02.07 mozproxy INFO Adding /Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-microsoft.zip to recording list
+ 0:02.07 mozproxy INFO The recording dir already exists! Resetting the existing dir and data.
+ 0:02.07 mozproxy INFO Convert zip recording to new format
+ 0:02.07 mozproxy INFO Renaming mitm5-linux-firefox-microsoft.png to screenshot.png file
+ 0:02.07 mozproxy INFO Renaming mitm5-linux-firefox-microsoft.json to metadata.json file
+ 0:02.07 mozproxy INFO Renaming mitm_netlocs_mitm5-linux-firefox-microsoft.json to netlocs.json file
+ 0:02.07 mozproxy INFO Renaming mitm5-linux-firefox-microsoft.mp to dump.mp file
+ 0:02.07 mozproxy INFO Old file type! Not confirming content!
+ 0:02.07 mozproxy INFO Loaded recoording generated on 2020-06-15 12:52:19.853959
+ 0:02.07 mozproxy INFO Adding /Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-netflix.zip to recording list
+ 0:02.07 mozproxy INFO The recording dir already exists! Resetting the existing dir and data.
+ 0:02.10 mozproxy INFO Convert zip recording to new format
+ 0:02.10 mozproxy INFO Renaming mitm5-linux-firefox-netflix.png to screenshot.png file
+ 0:02.10 mozproxy INFO Renaming mitm5-linux-firefox-netflix.mp to dump.mp file
+ 0:02.10 mozproxy INFO Renaming mitm5-linux-firefox-netflix.json to metadata.json file
+ 0:02.10 mozproxy INFO Renaming mitm_netlocs_mitm5-linux-firefox-netflix.json to netlocs.json file
+ 0:02.10 mozproxy INFO Old file type! Not confirming content!
+ 0:02.10 mozproxy INFO Loaded recoording generated on 2020-08-06 11:09:28.573479
+ 0:02.10 mozproxy INFO Adding /Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-nytimes.zip to recording list
+ 0:02.10 mozproxy INFO The recording dir already exists! Resetting the existing dir and data.
+ 0:02.10 mozproxy INFO Loaded recoording generated on 2021-03-25 17:54:53.964960
+ 0:02.10 mozproxy INFO Adding /Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-paypal.zip to recording list
+ 0:02.10 mozproxy INFO The recording dir already exists! Resetting the existing dir and data.
+ 0:02.10 mozproxy INFO Convert zip recording to new format
+ 0:02.10 mozproxy INFO Renaming mitm_netlocs_mitm5-linux-firefox-paypal.json to netlocs.json file
+ 0:02.10 mozproxy INFO Renaming mitm5-linux-firefox-paypal.mp to dump.mp file
+ 0:02.10 mozproxy INFO Renaming mitm5-linux-firefox-paypal.json to metadata.json file
+ 0:02.10 mozproxy INFO Renaming mitm5-linux-firefox-paypal.png to screenshot.png file
+ 0:02.10 mozproxy INFO Old file type! Not confirming content!
+ 0:02.10 mozproxy INFO Loaded recoording generated on 2020-08-03 12:47:23.086623
+ 0:02.10 mozproxy INFO Adding /Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-pettay.zip to recording list
+ 0:02.10 mozproxy INFO The recording dir already exists! Resetting the existing dir and data.
+ 0:02.10 mozproxy INFO Convert zip recording to new format
+ 0:02.10 mozproxy INFO Renaming mitm_netlocs_mitm5-linux-firefox-pettay.json to netlocs.json file
+ 0:02.10 mozproxy INFO Renaming mitm5-linux-firefox-pettay.png to screenshot.png file
+ 0:02.10 mozproxy INFO Renaming mitm5-linux-firefox-pettay.json to metadata.json file
+ 0:02.10 mozproxy INFO Renaming mitm5-linux-firefox-pettay.mp to dump.mp file
+ 0:02.10 mozproxy INFO Old file type! Not confirming content!
+ 0:02.10 mozproxy INFO Loaded recoording generated on 2021-04-22 11:45:57.488130
+ 0:02.10 mozproxy INFO Adding /Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-pinterest.zip to recording list
+ 0:02.10 mozproxy INFO The recording dir already exists! Resetting the existing dir and data.
+ 0:02.11 mozproxy INFO Convert zip recording to new format
+ 0:02.11 mozproxy INFO Renaming mitm5-linux-firefox-pinterest.json to metadata.json file
+ 0:02.11 mozproxy INFO Renaming mitm5-linux-firefox-pinterest.png to screenshot.png file
+ 0:02.11 mozproxy INFO Renaming mitm5-linux-firefox-pinterest.mp to dump.mp file
+ 0:02.11 mozproxy INFO Renaming mitm_netlocs_mitm5-linux-firefox-pinterest.json to netlocs.json file
+ 0:02.11 mozproxy INFO Old file type! Not confirming content!
+ 0:02.11 mozproxy INFO Loaded recoording generated on 2020-08-07 14:06:58.575762
+ 0:02.11 mozproxy INFO Adding /Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-reddit.zip to recording list
+ 0:02.11 mozproxy INFO The recording dir already exists! Resetting the existing dir and data.
+ 0:02.11 mozproxy INFO Convert zip recording to new format
+ 0:02.11 mozproxy INFO Renaming mitm5-linux-firefox-reddit.json to metadata.json file
+ 0:02.11 mozproxy INFO Renaming mitm5-linux-firefox-reddit.png to screenshot.png file
+ 0:02.11 mozproxy INFO Renaming mitm_netlocs_mitm5-linux-firefox-reddit.json to netlocs.json file
+ 0:02.11 mozproxy INFO Renaming mitm5-linux-firefox-reddit.mp to dump.mp file
+ 0:02.11 mozproxy INFO Old file type! Not confirming content!
+ 0:02.11 mozproxy INFO Loaded recoording generated on 2020-06-15 12:54:06.346356
+ 0:02.11 mozproxy INFO Adding /Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-tumblr.zip to recording list
+ 0:02.11 mozproxy INFO The recording dir already exists! Resetting the existing dir and data.
+ 0:02.11 mozproxy INFO Convert zip recording to new format
+ 0:02.11 mozproxy INFO Renaming mitm5-linux-firefox-tumblr.mp to dump.mp file
+ 0:02.11 mozproxy INFO Renaming mitm_netlocs_mitm5-linux-firefox-tumblr.json to netlocs.json file
+ 0:02.11 mozproxy INFO Renaming mitm5-linux-firefox-tumblr.png to screenshot.png file
+ 0:02.11 mozproxy INFO Renaming mitm5-linux-firefox-tumblr.json to metadata.json file
+ 0:02.11 mozproxy INFO Old file type! Not confirming content!
+ 0:02.11 mozproxy INFO Loaded recoording generated on 2020-06-16 14:59:28.464513
+ 0:02.11 mozproxy INFO Adding /Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-twitch.zip to recording list
+ 0:02.11 mozproxy INFO The recording dir already exists! Resetting the existing dir and data.
+ 0:02.12 mozproxy INFO Convert zip recording to new format
+ 0:02.12 mozproxy INFO Renaming mitm_netlocs_mitm5-linux-firefox-twitch.json to netlocs.json file
+ 0:02.12 mozproxy INFO Renaming mitm5-linux-firefox-twitch.png to screenshot.png file
+ 0:02.12 mozproxy INFO Renaming mitm5-linux-firefox-twitch.mp to dump.mp file
+ 0:02.12 mozproxy INFO Renaming mitm5-linux-firefox-twitch.json to metadata.json file
+ 0:02.12 mozproxy INFO Old file type! Not confirming content!
+ 0:02.12 mozproxy INFO Loaded recoording generated on 2020-06-11 11:04:35.340597
+ 0:02.12 mozproxy INFO Adding /Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-twitter.zip to recording list
+ 0:02.12 mozproxy INFO The recording dir already exists! Resetting the existing dir and data.
+ 0:02.12 mozproxy INFO Convert zip recording to new format
+ 0:02.12 mozproxy INFO Renaming mitm5-linux-firefox-twitter.png to screenshot.png file
+ 0:02.12 mozproxy INFO Renaming mitm5-linux-firefox-twitter.mp to dump.mp file
+ 0:02.12 mozproxy INFO Renaming mitm5-linux-firefox-twitter.json to metadata.json file
+ 0:02.12 mozproxy INFO Renaming mitm_netlocs_mitm5-linux-firefox-twitter.json to netlocs.json file
+ 0:02.12 mozproxy INFO Old file type! Not confirming content!
+ 0:02.12 mozproxy INFO Loaded recoording generated on 2020-06-09 17:41:30.694438
+ 0:02.12 mozproxy INFO Adding /Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-wikia.zip to recording list
+ 0:02.12 mozproxy INFO The recording dir already exists! Resetting the existing dir and data.
+ 0:02.13 mozproxy INFO Loaded recoording generated on 2021-03-24 12:53:29.187272
+ 0:02.13 mozproxy INFO Adding /Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-wikipedia.zip to recording list
+ 0:02.13 mozproxy INFO The recording dir already exists! Resetting the existing dir and data.
+ 0:02.13 mozproxy INFO Convert zip recording to new format
+ 0:02.13 mozproxy INFO Renaming mitm5-linux-firefox-wikipedia.mp to dump.mp file
+ 0:02.13 mozproxy INFO Renaming mitm5-linux-firefox-wikipedia.png to screenshot.png file
+ 0:02.13 mozproxy INFO Renaming mitm5-linux-firefox-wikipedia.json to metadata.json file
+ 0:02.13 mozproxy INFO Renaming mitm_netlocs_mitm5-linux-firefox-wikipedia.json to netlocs.json file
+ 0:02.13 mozproxy INFO Old file type! Not confirming content!
+ 0:02.13 mozproxy INFO Loaded recoording generated on 2020-06-16 13:24:43.505343
+ 0:02.13 mozproxy INFO Adding /Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-yahoo-mail.zip to recording list
+ 0:02.13 mozproxy INFO The recording dir already exists! Resetting the existing dir and data.
+ 0:02.13 mozproxy INFO Convert zip recording to new format
+ 0:02.13 mozproxy INFO Renaming mitm5-linux-firefox-yahoo-mail.png to screenshot.png file
+ 0:02.13 mozproxy INFO Renaming mitm_netlocs_mitm5-linux-firefox-yahoo-mail.json to netlocs.json file
+ 0:02.13 mozproxy INFO Renaming mitm5-linux-firefox-yahoo-mail.json to metadata.json file
+ 0:02.13 mozproxy INFO Renaming mitm5-linux-firefox-yahoo-mail.mp to dump.mp file
+ 0:02.13 mozproxy INFO Old file type! Not confirming content!
+ 0:02.13 mozproxy INFO Loaded recoording generated on 2020-06-29 11:29:37.579358
+ 0:02.13 mozproxy INFO Adding /Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-youtube.zip to recording list
+ 0:02.13 mozproxy INFO The recording dir already exists! Resetting the existing dir and data.
+ 0:02.13 mozproxy INFO Convert zip recording to new format
+ 0:02.13 mozproxy INFO Renaming mitm_netlocs_mitm5-linux-firefox-youtube.json to netlocs.json file
+ 0:02.13 mozproxy INFO Renaming mitm5-linux-firefox-youtube.json to metadata.json file
+ 0:02.13 mozproxy INFO Renaming mitm5-linux-firefox-youtube.png to screenshot.png file
+ 0:02.13 mozproxy INFO Renaming mitm5-linux-firefox-youtube.mp to dump.mp file
+ 0:02.13 mozproxy INFO Old file type! Not confirming content!
+ 0:02.13 mozproxy INFO Loaded recoording generated on 2020-08-14 16:49:47.809933
+ 0:02.13 mozproxy INFO mitmdump path: /Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitmdump-5.1.1/mitmdump
+ 0:02.13 mozproxy INFO browser path: /Users/kartikayagupta/zspace/allocators/firefox/obj-system-malloc/dist/Nightly.app/Contents/MacOS/firefox
+ 0:02.13 mozproxy INFO Starting mitmproxy playback using env path: /Users/kartikayagupta/zspace/allocators/firefox/obj-system-malloc/dist/Nightly.app/Contents/MacOS:/Users/kartikayagupta/.mozbuild/srcdirs/firefox-9234019a3202/_virtualenvs/common/bin:/Users/kartikayagupta/.mozbuild/srcdirs/firefox-9234019a3202/_virtualenvs/mach/bin:/Users/kartikayagupta/.mozbuild/bin:/Users/kartikayagupta/.cargo/bin:/Users/kartikayagupta/.local/bin:/Users/kartikayagupta/bin:/Users/kartikayagupta/bin/slalom:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/opt/homebrew/bin:/Users/kartikayagupta/zspace/moz-scripts:/Users/kartikayagupta/.mozbuild/android-sdk-macosx/platform-tools
+ 0:02.13 mozproxy INFO Starting mitmproxy playback using command: /Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitmdump-5.1.1/mitmdump --listen-host 127.0.0.1 --listen-port 54742 --set upstream_cert=false --set upload_dir=/Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html --set websocket=false --set server_replay_files=/Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-amazon/dump.mp,/Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-bing-search/dump.mp,/Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-buzzfeed/dump.mp,/Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-cnn/dump.mp,/Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-ebay/dump.mp,/Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-espn/dump.mp,/Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-expedia/dump.mp,/Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-facebook-redesign/dump.mp,/Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-fandom/dump.mp,/Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-google-docs/dump.mp,/Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-google-mail/dump.mp,/Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-google-search/dump.mp,/Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-google-slides/dump.mp,/Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-imdb/dump.mp,/Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-imgur/dump.mp,/Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-instagram/dump.mp,/Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-linkedin/dump.mp,/Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-live-office/dump.mp,/Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-live/dump.mp,/Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-microsoft/dump.mp,/Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-netflix/dump.mp,/Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-nytimes/dump.mp,/Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-paypal/dump.mp,/Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-pettay/dump.mp,/Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-pinterest/dump.mp,/Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-reddit/dump.mp,/Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-tumblr/dump.mp,/Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-twitch/dump.mp,/Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-twitter/dump.mp,/Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-wikia/dump.mp,/Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-wikipedia/dump.mp,/Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-yahoo-mail/dump.mp,/Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/testing/mozproxy/mitm5-linux-firefox-youtube/dump.mp --scripts /Users/kartikayagupta/zspace/allocators/firefox/testing/mozbase/mozproxy/mozproxy/backends/mitm/scripts/alternate-server-replay.py
+ 0:02.13 mozproxy INFO mitmproxy log file: /Users/kartikayagupta/zspace/allocators/firefox/obj-host-opt/_tests/awsy/html/mitmproxy.log
+ 0:10.94 mozproxy INFO Mitmproxy playback successfully started on 127.0.0.1:54742 as pid 14209
+ 0:10.94 mozproxy INFO Installing mitmproxy CA certificate into Firefox
+ 0:10.94 mozproxy INFO creating folder: /Users/kartikayagupta/zspace/allocators/firefox/obj-system-malloc/dist/Nightly.app/Contents/Resources/distribution
+ 0:10.94 mozproxy INFO writing: /Users/kartikayagupta/zspace/allocators/firefox/obj-system-malloc/dist/Nightly.app/Contents/Resources/distribution/policies.json
+ 0:10.94 mozproxy INFO reading: /Users/kartikayagupta/zspace/allocators/firefox/obj-system-malloc/dist/Nightly.app/Contents/Resources/distribution/policies.json
+ 0:10.94 mozproxy INFO Firefox policies file contents:
+ 0:10.94 mozproxy INFO {
+  "policies": {
+    "Certificates": {
+      "Install": ["/Users/kartikayagupta/.mitmproxy/mitmproxy-ca-cert.cer"]
+    },
+    "Proxy": {
+      "Mode": "manual",
+      "HTTPProxy": "127.0.0.1:54742",
+      "SSLProxy": "127.0.0.1:54742",
+      "Passthrough": "127.0.0.1",
+      "Locked": true
+    }
+  }
+}
+ 0:10.94 mozproxy INFO Verified mitmproxy CA certificate is installed in Firefox
+ 0:10.99 INFO Application command: /Users/kartikayagupta/zspace/allocators/firefox/obj-system-malloc/dist/Nightly.app/Contents/MacOS/firefox -marionette -foreground -profile /var/folders/lb/k777x0y53v35djx_syly12280000gn/T/tmp77m0za04.mozrunner
+ 0:12.12 INFO areweslimyet run by 0 pages, 1 iterations, 15 perTabPause, 30 settleWaitTime
+ 0:12.12 INFO done setting up!
+ 0:12.12 INFO starting checkpoint Start...
+ 0:12.16 INFO checkpoint created, stored in /Users/kartikayagupta/zspace/allocators/firefox/memory/awsy/results/awsy-20261127-1407/reports/system-malloc-r0/memory-report-Start-0.json.gz
+ 0:42.17 INFO starting checkpoint StartSettled...
+ 0:42.22 INFO checkpoint created, stored in /Users/kartikayagupta/zspace/allocators/firefox/memory/awsy/results/awsy-20261127-1407/reports/system-malloc-r0/memory-report-StartSettled-0.json.gz
+ 0:42.22 INFO loading https://www.amazon.com/s?k=laptop&ref=nb_sb_noss_1
+ 0:42.98 INFO loaded!
+ 0:58.02 INFO switching to tab
+ 0:58.02 INFO switched to tab
+ 0:58.02 INFO loading https://www.bing.com/search?q=barack+obama
+ 0:58.28 INFO loaded!
+ 1:13.33 INFO switching to tab
+ 1:13.33 INFO switched to tab
+ 1:13.33 INFO loading https://www.buzzfeed.com/
+ 1:14.44 INFO loaded!
+ 1:29.48 INFO switching to tab
+ 1:29.48 INFO switched to tab
+ 1:29.49 INFO loading https://www.cnn.com/2021/03/22/weather/climate-change-warm-waters-lake-michigan/index.html
+ 1:30.63 INFO loaded!
+ 1:45.67 INFO switching to tab
+ 1:45.67 INFO switched to tab
+ 1:45.67 INFO loading https://www.ebay.com/
+ 1:46.25 INFO loaded!
+ 2:01.28 INFO switching to tab
+ 2:01.28 INFO switched to tab
+ 2:01.28 INFO loading http://www.espn.com/nba/story/_/page/allstarweekend25788027/the-comparison-lebron-james-michael-jordan-their-own-words
+ 2:03.19 INFO loaded!
+ 2:18.22 INFO switching to tab
+ 2:18.22 INFO switched to tab
+ 2:18.22 INFO loading https://expedia.com/Hotel-Search?destination=New+York%2C+New+York&latLong=40.756680%2C-73.986470&regionId=178293&startDate=&endDate=&rooms=1&_xpid=11905%7C1&adults=2
+ 2:19.54 INFO loaded!
+ 2:34.59 INFO switching to tab
+ 2:34.59 INFO switched to tab
+ 2:34.59 INFO loading https://www.facebook.com
+ 2:35.38 INFO loaded!
+ 2:50.42 INFO switching to tab
+ 2:50.42 INFO switched to tab
+ 2:50.43 INFO loading https://www.fandom.com/articles/fallout-76-will-live-and-die-on-the-creativity-of-its-playerbase
+ 2:51.17 INFO loaded!
+ 3:06.20 INFO switching to tab
+ 3:06.20 INFO switched to tab
+ 3:06.21 INFO loading https://docs.google.com/document/d/1US-07msg12slQtI_xchzYxcKlTs6Fp7WqIc6W5GK5M8/edit?usp=sharing
+ 3:07.14 INFO loaded!
+ 3:22.18 INFO switching to tab
+ 3:22.18 INFO switched to tab
+ 3:22.18 INFO loading https://mail.google.com/
+ 3:23.26 INFO loaded!
+ 3:38.31 INFO switching to tab
+ 3:38.31 INFO switched to tab
+ 3:38.31 INFO loading https://www.google.com/search?hl=en&q=barack+obama&cad=h
+ 3:39.10 INFO loaded!
+ 3:54.13 INFO switching to tab
+ 3:54.13 INFO switched to tab
+ 3:54.13 INFO loading https://docs.google.com/presentation/d/1Ici0ceWwpFvmIb3EmKeWSq_vAQdmmdFcWqaiLqUkJng/edit?usp=sharing
+ 3:55.78 INFO loaded!
+ 4:10.82 INFO switching to tab
+ 4:10.82 INFO switched to tab
+ 4:10.82 INFO loading https://www.imdb.com/title/tt0084967/?ref_=nv_sr_2
+ 4:11.72 INFO loaded!
+ 4:26.75 INFO switching to tab
+ 4:26.75 INFO switched to tab
+ 4:26.75 INFO loading https://imgur.com/gallery/m5tYJL6
+ 4:27.84 INFO loaded!
+ 4:42.89 INFO switching to tab
+ 4:42.89 INFO switched to tab
+ 4:42.89 INFO loading https://www.instagram.com/
+ 4:43.76 INFO loaded!
+ 4:58.80 INFO switching to tab
+ 4:58.80 INFO switched to tab
+ 4:58.80 INFO loading https://www.linkedin.com/in/thommy-harris-hk-385723106/
+ 4:59.95 INFO loaded!
+ 5:15.00 INFO switching to tab
+ 5:15.00 INFO switched to tab
+ 5:15.00 INFO loading https://www.microsoft.com/en-us/
+ 5:15.45 INFO loaded!
+ 5:30.49 INFO switching to tab
+ 5:30.49 INFO switched to tab
+ 5:30.49 INFO loading https://www.netflix.com/title/80117263
+ 5:30.72 INFO loaded!
+ 5:45.75 INFO switching to tab
+ 5:45.76 INFO switched to tab
+ 5:45.76 INFO loading https://www.nytimes.com/2020/02/19/opinion/surprise-medical-bill.html
+ 5:46.71 INFO loaded!
+ 6:01.75 INFO switching to tab
+ 6:01.75 INFO switched to tab
+ 6:01.75 INFO loading https://office.live.com/start/Word.aspx?omkt=en-US
+ 6:03.22 INFO loaded!
+ 6:18.25 INFO switching to tab
+ 6:18.26 INFO switched to tab
+ 6:18.26 INFO loading https://outlook.live.com/mail/inbox
+ 6:18.94 INFO loaded!
+ 6:33.98 INFO switching to tab
+ 6:33.98 INFO switched to tab
+ 6:33.98 INFO loading https://www.paypal.com/myaccount/summary/
+ 6:34.56 INFO loaded!
+ 6:49.60 INFO switching to tab
+ 6:49.60 INFO switched to tab
+ 6:49.60 INFO loading https://pinterest.com/
+ 6:50.70 INFO loaded!
+ 7:05.75 INFO switching to tab
+ 7:05.75 INFO switched to tab
+ 7:05.75 INFO loading https://www.reddit.com/r/technology/comments/9sqwyh/we_posed_as_100_senators_to_run_ads_on_facebook/
+ 7:07.00 INFO loaded!
+ 7:22.03 INFO switching to tab
+ 7:22.03 INFO switched to tab
+ 7:22.03 INFO loading https://www.tumblr.com/dashboard
+ 7:22.93 INFO loaded!
+ 7:37.97 INFO switching to tab
+ 7:37.97 INFO switched to tab
+ 7:37.97 INFO loading https://www.twitch.tv/videos/326804629
+ 7:38.37 INFO loaded!
+ 7:53.41 INFO switching to tab
+ 7:53.41 INFO switched to tab
+ 7:53.42 INFO loading https://twitter.com/BarackObama
+ 7:54.44 INFO loaded!
+ 8:09.48 INFO switching to tab
+ 8:09.48 INFO switched to tab
+ 8:09.48 INFO loading https://marvel.fandom.com/wiki/Black_Panther
+ 8:11.26 INFO loaded!
+ 8:26.30 INFO switching to tab
+ 8:26.30 INFO switched to tab
+ 8:26.30 INFO loading https://en.wikipedia.org/wiki/Barack_Obama
+ 8:26.97 INFO loaded!
+ 8:41.98 INFO switching to tab
+ 8:42.00 INFO switched to tab
+ 8:42.00 INFO loading https://mail.yahoo.com/
+ 8:42.99 INFO loaded!
+ 8:58.00 INFO switching to tab
+ 8:58.01 INFO switched to tab
+ 8:58.02 INFO loading https://www.youtube.com
+ 8:58.98 INFO loaded!
+ 9:14.00 INFO starting checkpoint TabsOpen...
+ 9:14.15 INFO checkpoint created, stored in /Users/kartikayagupta/zspace/allocators/firefox/memory/awsy/results/awsy-20261127-1407/reports/system-malloc-r0/memory-report-TabsOpen-0.json.gz
+ 9:44.15 INFO starting checkpoint TabsOpenSettled...
+ 9:44.33 INFO checkpoint created, stored in /Users/kartikayagupta/zspace/allocators/firefox/memory/awsy/results/awsy-20261127-1407/reports/system-malloc-r0/memory-report-TabsOpenSettled-0.json.gz
+ 9:44.33 INFO starting checkpoint TabsOpenForceGC...
+ 9:44.75 INFO checkpoint created, stored in /Users/kartikayagupta/zspace/allocators/firefox/memory/awsy/results/awsy-20261127-1407/reports/system-malloc-r0/memory-report-TabsOpenForceGC-0.json.gz
+ 9:44.75 INFO closing window: f62da24a-2b97-4f57-bfb4-0c40d5f815e3
+ 9:44.77 INFO closing window: 9c335cc7-686e-40ae-951f-683fa2da773a
+ 9:44.78 INFO closing window: 6e915f9d-e332-469a-a960-f3fd59582008
+ 9:44.80 INFO closing window: d72a3204-7d1d-4320-b1d5-1e763ad927b4
+ 9:44.82 INFO closing window: 3340bcd3-c269-4990-944e-91ae10013e8a
+ 9:44.84 INFO closing window: 7712f332-1471-4228-b5e6-543a585c487a
+ 9:44.85 INFO closing window: fc804468-6ff0-4221-b064-0d4b47c6b248
+ 9:44.88 INFO closing window: 7b2f8745-9a31-4fd1-9c5f-26b38211227c
+ 9:44.89 INFO closing window: 6b515b90-c53a-43b3-ac12-840bbd1a743d
+ 9:44.92 INFO closing window: 45508c84-3e91-424d-927f-305cf4ef2fae
+ 9:44.95 INFO closing window: 2a5f7998-0703-4c80-b141-141eec66c0b0
+ 9:44.97 INFO closing window: efc5fd33-0e29-4776-b987-26400e6cb3ef
+ 9:45.00 INFO closing window: 843eb0ad-ce89-417c-8b8b-b98ea00e1cd6
+ 9:45.02 INFO closing window: c25d48f6-ae95-49cc-a6e0-ff6c3c8dc039
+ 9:45.03 INFO closing window: 5fa105bf-2944-4e99-ae2e-41c4d2e33e67
+ 9:45.06 INFO closing window: 099b6a14-056f-4cba-964e-b2d1a943decb
+ 9:45.07 INFO closing window: 59718b9b-b31c-492d-8422-a05c9fae0efa
+ 9:45.09 INFO closing window: 2ba9ed10-2819-4ed9-b639-9e6f5d7e18a7
+ 9:45.10 INFO closing window: 44213fca-8d9f-43d3-8dba-e20fff482afa
+ 9:45.11 INFO closing window: 2e0a1355-442c-4886-9cc3-9724a93f1b4f
+ 9:45.13 INFO closing window: cfea98fc-7219-49dd-97a3-18fbd9c47b03
+ 9:45.15 INFO closing window: 4f7bc261-3d9d-435c-b845-360030419019
+ 9:45.16 INFO closing window: 730b2211-1e86-40ca-9a1b-12ece23d8e45
+ 9:45.21 INFO closing window: ed42741a-dced-49d4-8485-5aad5738c8a7
+ 9:45.29 INFO closing window: 4107617e-0b35-4781-839f-0786cbc9a0e4
+ 9:45.30 INFO closing window: 58950565-53b4-4d58-8d83-d02e6da6fe89
+ 9:45.33 INFO closing window: 90f2510b-8a9c-4221-b6c0-4b04db32e98d
+ 9:45.34 INFO closing window: c0e8d500-53d2-49d0-abfb-1ee6da1b0145
+ 9:45.35 INFO closing window: 72d318d2-9806-476c-80b4-a3802dffced8
+ 9:45.36 INFO navigating to about:blank
+ 9:45.45 INFO navigated to about:blank
+ 9:45.45 INFO starting checkpoint TabsClosedExtraProcesses...
+ 9:45.49 INFO checkpoint created, stored in /Users/kartikayagupta/zspace/allocators/firefox/memory/awsy/results/awsy-20261127-1407/reports/system-malloc-r0/memory-report-TabsClosedExtraProcesses-0.json.gz
+ 9:45.49 INFO closing preloaded browser
+ 9:45.49 INFO starting checkpoint TabsClosed...
+ 9:45.53 INFO checkpoint created, stored in /Users/kartikayagupta/zspace/allocators/firefox/memory/awsy/results/awsy-20261127-1407/reports/system-malloc-r0/memory-report-TabsClosed-0.json.gz
+10:15.53 INFO starting checkpoint TabsClosedSettled...
+10:15.59 INFO checkpoint created, stored in /Users/kartikayagupta/zspace/allocators/firefox/memory/awsy/results/awsy-20261127-1407/reports/system-malloc-r0/memory-report-TabsClosedSettled-0.json.gz
+10:15.59 INFO starting checkpoint TabsClosedForceGC...
+10:15.67 INFO checkpoint created, stored in /Users/kartikayagupta/zspace/allocators/firefox/memory/awsy/results/awsy-20261127-1407/reports/system-malloc-r0/memory-report-TabsClosedForceGC-0.json.gz
+10:15.67 INFO setting results
+10:15.67 INFO tearing down!
+10:15.67 mozproxy INFO MitmproxyDesktop stop!!
+10:15.67 mozproxy INFO Mitmproxy stop!!
+10:15.67 mozproxy INFO Stopping mitmproxy playback, killing process 14209
+10:16.07 mozproxy INFO Successfully killed the mitmproxy playback process
+10:16.07 mozproxy INFO Turning off the browser proxy
+10:16.07 mozproxy INFO writing: /Users/kartikayagupta/zspace/allocators/firefox/obj-system-malloc/dist/Nightly.app/Contents/Resources/distribution/policies.json
+10:16.07 INFO processing data in /Users/kartikayagupta/zspace/allocators/firefox/memory/awsy/results/awsy-20261127-1407/reports/system-malloc-r0!
+10:16.32 TEST_END: ERROR, expected PASS - AssertionError
+Traceback (most recent call last):
+  File "/Users/kartikayagupta/zspace/allocators/firefox/testing/marionette/harness/marionette_harness/marionette_test/testcases.py", line 225, in run
+    self.tearDown()
+    ~~~~~~~~~~~~~^^
+  File "/Users/kartikayagupta/zspace/allocators/firefox/testing/awsy/awsy/test_memory_usage.py", line 119, in tearDown
+    AwsyTestCase.tearDown(self)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/kartikayagupta/zspace/allocators/firefox/testing/awsy/awsy/awsy_test_case.py", line 103, in tearDown
+    perf_blob = process_perf_data.create_perf_data(
+        self._resultsDir,
+    ...<2 lines>...
+        self.perf_extra_opts(),
+    )
+  File "/Users/kartikayagupta/zspace/allocators/firefox/testing/awsy/awsy/process_perf_data.py", line 188, in create_perf_data
+    create_suite(
+    ~~~~~~~~~~~~^
+        suite["name"],
+        ^^^^^^^^^^^^^^
+    ...<4 lines>...
+        extra_opts,
+        ^^^^^^^^^^^
+    )
+    ^
+  File "/Users/kartikayagupta/zspace/allocators/firefox/testing/awsy/awsy/process_perf_data.py", line 136, in create_suite
+    totals = parse_about_memory.calculate_memory_report_values(
+        memory_report_path, node, name_filter
+    )
+  File "/Users/kartikayagupta/zspace/allocators/firefox/testing/awsy/awsy/parse_about_memory.py", line 119, in calculate_memory_report_values
+    totals = path_total(data, data_point_path)
+  File "/Users/kartikayagupta/zspace/allocators/firefox/testing/awsy/awsy/parse_about_memory.py", line 89, in path_total
+    path_totals[k] += heap_unclassified(k)
+                      ~~~~~~~~~~~~~~~~~^^^
+  File "/Users/kartikayagupta/zspace/allocators/firefox/testing/awsy/awsy/parse_about_memory.py", line 62, in heap_unclassified
+    assert process in heap_allocated
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+10:16.32 INFO 
+SUMMARY
+-------
+10:16.32 INFO passed: 0
+10:16.32 INFO failed: 1
+10:16.32 INFO todo: 0
+10:16.32 INFO 
+FAILED TESTS
+-------
+10:16.32 INFO test_memory_usage.py test_memory_usage.TestMemoryUsage.test_open_tabs
+10:16.32 SUITE_END
+
+marionette-test
+~~~~~~~~~~~~~~~
+Ran 1 checks (1 tests)
+Expected results: 0
+Unexpected results: 1
+  test: 1 (1 error)
+
+Error Summary
+-------------
+ERROR testing/awsy/awsy/test_memory_usage.py TestMemoryUsage.test_open_tabs - AssertionError
+Traceback (most recent call last):
+  File "/Users/kartikayagupta/zspace/allocators/firefox/testing/marionette/harness/marionette_harness/marionette_test/testcases.py", line 225, in run
+    self.tearDown()
+    ~~~~~~~~~~~~~^^
+  File "/Users/kartikayagupta/zspace/allocators/firefox/testing/awsy/awsy/test_memory_usage.py", line 119, in tearDown
+    AwsyTestCase.tearDown(self)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/kartikayagupta/zspace/allocators/firefox/testing/awsy/awsy/awsy_test_case.py", line 103, in tearDown
+    perf_blob = process_perf_data.create_perf_data(
+        self._resultsDir,
+    ...<2 lines>...
+        self.perf_extra_opts(),
+    )
+  File "/Users/kartikayagupta/zspace/allocators/firefox/testing/awsy/awsy/process_perf_data.py", line 188, in create_perf_data
+    create_suite(
+    ~~~~~~~~~~~~^
+        suite["name"],
+        ^^^^^^^^^^^^^^
+    ...<4 lines>...
+        extra_opts,
+        ^^^^^^^^^^^
+    )
+    ^
+  File "/Users/kartikayagupta/zspace/allocators/firefox/testing/awsy/awsy/process_perf_data.py", line 136, in create_suite
+    totals = parse_about_memory.calculate_memory_report_values(
+        memory_report_path, node, name_filter
+    )
+  File "/Users/kartikayagupta/zspace/allocators/firefox/testing/awsy/awsy/parse_about_memory.py", line 119, in calculate_memory_report_values
+    totals = path_total(data, data_point_path)
+  File "/Users/kartikayagupta/zspace/allocators/firefox/testing/awsy/awsy/parse_about_memory.py", line 89, in path_total
+    path_totals[k] += heap_unclassified(k)
+                      ~~~~~~~~~~~~~~~~~^^^
+  File "/Users/kartikayagupta/zspace/allocators/firefox/testing/awsy/awsy/parse_about_memory.py", line 62, in heap_unclassified
+    assert process in heap_allocated
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
